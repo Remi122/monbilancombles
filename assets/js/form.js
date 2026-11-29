@@ -55,14 +55,45 @@
     return !premier;
   }
 
+  /* Écran de résultat, juste avant les coordonnées : ce que les réponses permettent déjà de dire.
+     La prime CEE et la TVA à 5,5 % ne concernent que les logements de plus de 2 ans : pour un logement
+     plus récent, l'écran le dit au lieu d'annoncer une bonne nouvelle. Le bilan confirme le reste. */
+  function eligible() { return valeur('annee') !== 'Moins de 2 ans'; }
+
+  function remplirResultat(bloc) {
+    var maison = valeur('logement') !== 'Appartement';
+    var construit = maison ? 'construite' : 'construit';
+    var age = { 'Avant 1975': 'd\'avant 1975', '1975 à 2000': construit + ' entre 1975 et 2000', 'Après 2000': construit + ' après 2000' }[valeur('annee')] || '';
+    var combles = { 'Perdus': ' et des combles perdus', 'Aménagés': ' et des combles aménagés' }[valeur('combles')] || '';
+    var precisions = [];
+    var titre, texte;
+    if (eligible()) {
+      titre = 'Bonne nouvelle';
+      texte = 'Avec ' + (maison ? 'une maison' : 'un appartement') + (age ? ' ' + age : '') + combles + ', vous pouvez prétendre à la prime CEE et à la TVA à 5,5 %.';
+      precisions.push('Votre bilan confirmera les aides qui s\'appliquent et ce qui reste à votre charge.');
+    } else {
+      titre = 'Votre logement est récent';
+      texte = 'La prime CEE et la TVA à 5,5 % concernent les logements de plus de 2 ans.';
+      precisions.push('Votre bilan vous dira ce qui reste possible chez vous.');
+    }
+    if (!maison) precisions.push('En appartement, les travaux se décident le plus souvent avec la copropriété.');
+    if (valeur('statut') === 'Locataire') precisions.push('Comme locataire, il vous faudra l\'accord de votre propriétaire.');
+    bloc.classList.toggle('form__resultat--recent', !eligible());
+    bloc.querySelector('use').setAttribute('href', eligible() ? '#i-coche' : '#i-alerte');
+    document.getElementById('resultat-titre').textContent = titre;
+    document.getElementById('resultat-texte').textContent = texte;
+    document.getElementById('resultat-precision').textContent = precisions.join(' ');
+  }
+
   function afficher(index, sansFocus) {
     courant = index;
+    if (pas[index].getAttribute('data-etape') === 'resultat') remplirResultat(pas[index]);
     pas.forEach(function (p, i) { p.classList.toggle('est-actif', i === index); });
     segments.forEach(function (s, i) { s.classList.toggle('est-fait', i <= index); });
     etape.textContent = 'Étape ' + (index + 1) + ' sur ' + pas.length;
     retour.hidden = index === 0;
     if (sansFocus) return;
-    var cible = pas[index].querySelector('input:checked') || pas[index].querySelector('input');
+    var cible = pas[index].querySelector('input:checked') || pas[index].querySelector('input') || pas[index].querySelector('[data-suivant]');
     if (cible) cible.focus({ preventScroll: true });
   }
 
@@ -109,8 +140,8 @@
     mesurees[index] = true;
     if (index === 0) mesurer('formulaire_debut', {});
     var bloc = pas[index];
-    var nom = bloc.getAttribute('data-champ') || bloc.querySelector('[data-champ]').getAttribute('data-champ');
-    var reponse = choix.indexOf(nom) > -1 ? valeur(nom) : (nom === 'code_postal' ? departement() : '');
+    var nom = bloc.getAttribute('data-champ') || bloc.getAttribute('data-etape') || bloc.querySelector('[data-champ]').getAttribute('data-champ');
+    var reponse = choix.indexOf(nom) > -1 ? valeur(nom) : (nom === 'code_postal' ? departement() : (nom === 'resultat' ? (eligible() ? 'eligible' : 'logement_recent') : ''));
     mesurer('formulaire_etape', { etape_numero: index + 1, etape_nom: nom, reponse: reponse });
   }
 

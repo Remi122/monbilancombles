@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/symbole-512.png">
 <link rel="preload" href="assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=21">
+<link rel="stylesheet" href="assets/css/style.css?v=22">
 </head>
 <body>
 <svg class="visuellement-cache" aria-hidden="true" focusable="false">
@@ -52,7 +52,7 @@
   <section class="hero fond fond--rangs">
     <div class="conteneur hero__grille">
       <div class="hero__texte">
-        <h1>Isolation des combles&nbsp;: à quelles <em>aides 2026</em> avez-vous droit&nbsp;?</h1>
+        <h1>Isolation des combles en 2026&nbsp;: à quelles <em>aides</em> avez-vous droit&nbsp;?</h1>
         <p>Prime énergie, TVA réduite, prêt à taux zéro : l'isolation des combles reste aidée, quels que soient vos revenus. Répondez à quelques questions pour voir ce qui vous concerne.</p>
         <p class="hero__chiffre">Jusqu'à 30&nbsp;% d'économies d'énergie*</p>
         <p class="hero__source">*Source : France Rénov'</p>
@@ -61,10 +61,10 @@
       <form class="form" id="bilan" novalidate>
         <div id="form-corps">
           <div class="form__progres">
-            <div class="form__segments" id="form-segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="form__segments" id="form-segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <span class="form__duree">≈ 1 min</span>
           </div>
-          <p class="visuellement-cache" id="form-etape" aria-live="polite">Étape 1 sur 6</p>
+          <p class="visuellement-cache" id="form-etape" aria-live="polite">Étape 1 sur 7</p>
 
           <fieldset class="form__pas est-actif" data-champ="statut">
             <legend class="form__question">Propriétaire ou locataire&nbsp;?</legend>
@@ -117,9 +117,19 @@
             <button class="mbc-btn mbc-btn--bloc" type="button" data-suivant>Continuer <svg class="ico"><use href="#i-fleche"/></svg></button>
           </div>
 
+          <div class="form__pas form__resultat" data-etape="resultat">
+            <span class="form__resultat-icone"><svg class="ico"><use href="#i-coche"/></svg></span>
+            <div aria-live="polite">
+              <p class="form__question" id="resultat-titre">Bonne nouvelle</p>
+              <p class="form__resultat-texte" id="resultat-texte"></p>
+            </div>
+            <p class="form__pourquoi" id="resultat-precision"></p>
+            <button class="mbc-btn mbc-btn--bloc" type="button" data-suivant>Continuer <svg class="ico"><use href="#i-fleche"/></svg></button>
+          </div>
           <div class="form__pas" data-clarity-mask="True">
             <p class="form__question">Où envoyer votre bilan&nbsp;?</p>
             <p class="form__pourquoi">Le téléphone sert à vérifier vos réponses avec vous, l'e-mail à envoyer le bilan.</p>
+            <p class="form__rassurance"><svg class="ico"><use href="#i-bouclier"/></svg><span>Un seul artisan RGE proche de chez vous vous contacte, pas cinq. Pas de démarchage, pas de revente de vos coordonnées.</span></p>
             <div class="mbc-champ" data-champ="nom">
               <label class="mbc-champ__label" for="nom">Prénom et nom</label>
               <input class="mbc-champ__input" id="nom" name="nom" type="text" autocomplete="name">
@@ -340,7 +350,7 @@
 
 <script src="assets/js/config.js?v=7"></script>
 <script src="assets/js/cookies.js?v=5"></script>
-<script src="assets/js/form.js?v=7"></script>
+<script src="assets/js/form.js?v=8"></script>
 <script src="assets/js/anim.js?v=1"></script>
 <script src="assets/js/entete.js?v=1"></script>
 </body>

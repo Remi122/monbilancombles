@@ -138,6 +138,13 @@ legend.form__question { margin-bottom: var(--space-3); }
 .form__logos p { margin-top: var(--space-3); font-size: 13px; line-height: 18px; color: var(--sapin-500); }
 .form__precision { margin-top: calc(-1 * var(--space-2)); font-size: 15px; line-height: 22px; color: var(--sapin-500); }
 .form__pourquoi { font-size: 15px; line-height: 22px; color: var(--sapin-500); }
+/* Écran de résultat avant les coordonnées, et phrase rassurante à l'étape des coordonnées. */
+.form__resultat-icone { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--mousse-pale); color: var(--mousse); }
+.form__resultat-icone .ico { width: 24px; height: 24px; stroke-width: 2.5; }
+.form__resultat--recent .form__resultat-icone { background: var(--lin-fonce); color: var(--sapin); }
+.form__resultat-texte { margin-top: var(--space-2); font-size: 18px; line-height: 27px; }
+.form__rassurance { display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--mousse-pale); font-size: 15px; line-height: 22px; }
+.form__rassurance .ico { margin-top: 1px; color: var(--mousse); }
 .form__piege { position: absolute; left: -9999px; }
 .form__message { display: none; padding: var(--space-4); border-radius: var(--radius-md); background: var(--erreur-pale); color: var(--erreur); font-size: 15px; line-height: 23px; font-weight: 600; }
 .form__message.est-visible { display: block; }
