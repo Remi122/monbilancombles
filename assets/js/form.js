@@ -185,7 +185,7 @@
     d.nom = form.nom.value.trim();
     d.telephone = chiffres(form.telephone.value);
     d.email = form.email.value.trim();
-    d.consentement = 'oui'; /* accord donné en cliquant sur « Recevoir mon bilan », sous la phrase qui le dit */
+    d.consentement = 'oui'; /* accord donné en cliquant sur « Recevoir mon bilan » ; la phrase qui le dit est juste sous le bouton */
     d.date = new Date().toISOString();
     d.page = window.location.origin + window.location.pathname;
     var q = new URLSearchParams(window.location.search);
