@@ -56,7 +56,7 @@ Source de vérité : https://claude.ai/artifact/DaAmqyBUVqmgS8e9VT1SoQ (lire son
 - Ajouter ou renommer une question : le faire dans `index.html`, dans `choix` ou `regles` et `donnees()` de `form.js`, puis dans le scénario Make. Ajouter aussi un segment `<i>` à la barre de progression.
 - Chaque champ en plus fait perdre des demandes. N'en ajouter que si l'artisan en a vraiment besoin.
 - 7 écrans : 5 questions, un écran de résultat (`data-etape="resultat"`, rempli par `remplirResultat()` dans `form.js`), puis les coordonnées. Le résultat dit « Bonne nouvelle : avec [logement, âge, combles], vous pouvez prétendre à la prime CEE et à la TVA à 5,5 % », sauf pour un logement de moins de 2 ans, qui n'y a pas droit : l'écran le dit alors franchement. Il ajoute une précision pour les appartements (copropriété) et les locataires (accord du propriétaire). Si les règles des aides changent, mettre ce texte à jour.
-- Étape des coordonnées : encadré « Un seul artisan RGE proche de chez vous vous contacte, pas cinq. Pas de démarchage, pas de revente de vos coordonnées. » À garder vrai : un seul artisan par demande, et pas de revente (voir la politique de confidentialité).
+- Étape des coordonnées : « Le téléphone sert à vérifier vos réponses avec vous, l'e-mail à envoyer le bilan. Pas de démarchage, pas de revente de vos coordonnées. » À garder vrai : pas de revente (voir la politique de confidentialité).
 
 ## Mesure
 
