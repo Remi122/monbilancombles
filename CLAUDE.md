@@ -52,6 +52,7 @@ Source de vérité : https://claude.ai/artifact/DaAmqyBUVqmgS8e9VT1SoQ (lire son
 - Champs envoyés au webhook : `statut`, `logement`, `combles`, `annee`, `code_postal`, `nom`, `telephone`, `email`, `consentement`, `date`, `page`, plus `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `gclid`, `fbclid` quand ils sont dans l'adresse.
 - L'envoi se fait en champs de formulaire classiques (`application/x-www-form-urlencoded`), pas en JSON, pour éviter les blocages entre domaines.
 - Le champ caché `site_web` est un piège à robots : s'il est rempli, rien n'est envoyé.
+- Pas de case à cocher (décision de Rémi du 29 novembre 2026) : juste au-dessus du bouton, la phrase « En cliquant sur « Recevoir mon bilan », j'accepte que Mon Bilan Combles me recontacte et transmette ma demande à un artisan partenaire RGE. » Le clic vaut accord, et `consentement=oui` est toujours envoyé à Make. Ne jamais remettre une case précochée : un consentement précoché n'est pas valable (RGPD, arrêt Planet49).
 - Un clic sur une réponse passe à la question suivante. Au clavier, les flèches choisissent et Entrée valide.
 - Ajouter ou renommer une question : le faire dans `index.html`, dans `choix` ou `regles` et `donnees()` de `form.js`, puis dans le scénario Make. Ajouter aussi un segment `<i>` à la barre de progression.
 - Chaque champ en plus fait perdre des demandes. N'en ajouter que si l'artisan en a vraiment besoin.
@@ -79,7 +80,7 @@ Source de vérité : https://claude.ai/artifact/DaAmqyBUVqmgS8e9VT1SoQ (lire son
 ## Avant le lancement
 
 - Renseigner `webhookUrl` dans `assets/js/config.js` et envoyer une demande de test.
-- Faire relire les deux pages légales par un juriste, y compris les obligations des plateformes de mise en relation (article L111-7 du code de la consommation).
+- Faire relire les deux pages légales par un juriste, y compris les obligations des plateformes de mise en relation (article L111-7 du code de la consommation), et l'accord donné par le clic sur « Recevoir mon bilan » sans case à cocher (en particulier pour la transmission à un artisan qui rémunère Mon Bilan Combles).
 - Vérifier que chaque promesse de la page est tenue : gratuité, artisans tous RGE, appel puis bilan par e-mail avant tout déplacement, usage des coordonnées.
 - Indexation ouverte le 25 novembre 2026 à la demande de Rémi : plus de `noindex`, une adresse canonique par page, `robots.txt` (masque `/gtm/`) et `sitemap.xml` à la racine. Ajouter toute nouvelle page au sitemap. Reste à déclarer le site et le sitemap dans Google Search Console.
 - Nom de domaine : mon-bilan-combles.fr (DNS chez OVH, branché dans les réglages GitHub Pages le 24 novembre 2026). Le fichier `CNAME` à la racine doit rester, sinon le domaine décroche. Une fois le certificat créé par GitHub, cocher « Enforce HTTPS ».

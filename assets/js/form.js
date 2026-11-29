@@ -19,8 +19,7 @@
     code_postal: function () { return /^\d{5}$/.test(form.code_postal.value.trim()); },
     nom: function () { return form.nom.value.trim().length >= 3; },
     telephone: function () { return /^(0\d{9}|33\d{9})$/.test(chiffres(form.telephone.value)); },
-    email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()); },
-    consentement: function () { return form.consentement.checked; }
+    email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim()); }
   };
   choix.forEach(function (nom) { regles[nom] = function () { return !!valeur(nom); }; });
 
@@ -186,7 +185,7 @@
     d.nom = form.nom.value.trim();
     d.telephone = chiffres(form.telephone.value);
     d.email = form.email.value.trim();
-    d.consentement = 'oui';
+    d.consentement = 'oui'; /* accord donné en cliquant sur « Recevoir mon bilan », sous la phrase qui le dit */
     d.date = new Date().toISOString();
     d.page = window.location.origin + window.location.pathname;
     var q = new URLSearchParams(window.location.search);

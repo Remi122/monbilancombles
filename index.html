@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/symbole-512.png">
 <link rel="preload" href="assets/fonts/Fraunces-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/InstrumentSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=23">
+<link rel="stylesheet" href="assets/css/style.css?v=24">
 </head>
 <body>
 <svg class="visuellement-cache" aria-hidden="true" focusable="false">
@@ -144,10 +144,7 @@
               <input class="mbc-champ__input" id="email" name="email" type="email" inputmode="email" autocomplete="email">
               <p class="mbc-champ__erreur"><svg class="ico"><use href="#i-alerte"/></svg><span>Vérifiez l'adresse, par exemple prenom@exemple.fr.</span></p>
             </div>
-            <div class="mbc-champ" data-champ="consentement">
-              <label class="mbc-case"><input type="checkbox" name="consentement" value="oui"><span>J'accepte que Mon Bilan Combles me recontacte et transmette ma demande à un artisan partenaire RGE. <a href="confidentialite.html">Politique de confidentialité</a></span></label>
-              <p class="mbc-champ__erreur"><svg class="ico"><use href="#i-alerte"/></svg><span>Cochez la case pour recevoir votre bilan.</span></p>
-            </div>
+            <p class="form__accord">En cliquant sur « Recevoir mon bilan », j'accepte que Mon Bilan Combles me recontacte et transmette ma demande à un artisan partenaire RGE. <a href="confidentialite.html">Politique de confidentialité</a></p>
             <div class="form__piege" aria-hidden="true"><label>Ne pas remplir ce champ <input type="text" name="site_web" tabindex="-1" autocomplete="off"></label></div>
             <p class="form__message" id="form-erreur" role="alert"></p>
             <button class="mbc-btn mbc-btn--bloc" type="submit" id="form-envoyer">Recevoir mon bilan <svg class="ico"><use href="#i-fleche"/></svg></button>
@@ -349,7 +346,7 @@
 
 <script src="assets/js/config.js?v=7"></script>
 <script src="assets/js/cookies.js?v=5"></script>
-<script src="assets/js/form.js?v=8"></script>
+<script src="assets/js/form.js?v=9"></script>
 <script src="assets/js/anim.js?v=1"></script>
 <script src="assets/js/entete.js?v=1"></script>
 </body>

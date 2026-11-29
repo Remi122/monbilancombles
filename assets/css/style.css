@@ -138,6 +138,7 @@ legend.form__question { margin-bottom: var(--space-3); }
 .form__logos p { margin-top: var(--space-3); font-size: 13px; line-height: 18px; color: var(--sapin-500); }
 .form__precision { margin-top: calc(-1 * var(--space-2)); font-size: 15px; line-height: 22px; color: var(--sapin-500); }
 .form__pourquoi { font-size: 15px; line-height: 22px; color: var(--sapin-500); }
+.form__accord { font-size: 14px; line-height: 21px; color: var(--sapin-700); }
 /* Écran de résultat avant les coordonnées. */
 .form__resultat-icone { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: var(--radius-pill); background: var(--mousse-pale); color: var(--mousse); }
 .form__resultat-icone .ico { width: 24px; height: 24px; stroke-width: 2.5; }
